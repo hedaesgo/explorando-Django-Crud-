@@ -1,0 +1,25 @@
+<html>
+    <head><!-- Inicio de la sección head -->
+        <meta charset="utf-8"><!-- Configuración de la codificación de caracteres -->
+        <title>Hola mundo</title><!-- Título de la página -->
+        <meta name="description" content=""><!-- Descripción de la página -->
+        <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Configuración de la vista para dispositivos móviles -->
+    </head>
+    <body>
+            <form action="" method="post"> <!-- Formulario para crear una nueva tarea -->
+                {% csrf_token %} <!-- Protección contra CSRF -->
+                {{ form.as_p }}<!-- Renderiza el formulario -->
+                <button type="submit">Guardar tarea</button><!-- Botón para enviar el formulario -->
+
+            <h2>Lista de Tareas</h2><!-- Título de la sección de tareas --> 
+
+            </form>
+            {% for tasks in tasks  %}<!-- Itera sobre las tareas -->
+                <li><!-- Muestra el título y la descripción de cada tarea -->
+                    <strong>{{ tasks.title }}</strong> - {{ tasks.description }}<!-- Título y descripción de la tarea-->
+                </li>
+            {% empty %} <!-- Si no hay tareas, muestra este mensaje -->
+                <li>No hay tareas guardadas</li>
+            {% endfor %}
+    </body>
+</html>
