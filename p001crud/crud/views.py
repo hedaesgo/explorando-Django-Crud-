@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from .models import Task
 from .forms import TaskForm
 
@@ -22,3 +22,38 @@ def task_list_and_create(request):
         'complete_tasks':complete_tasks,
         'incomplete_tasks':incomplete_tasks
         })
+
+def update_task(request, task_id):
+    if request.method == 'POST':
+        task = Task.objects.get(id=task_id) #se obtiene la tarea por su id
+        task.is_completed = not task.is_completed #cambia el estado de la tarea
+        task.save() #se guarda el cambio en la base de datos
+        return redirect('crud:crud_list') #redirecciona a la lista de tareas
+    
+def edit_task(request, task_id):
+    task = get_object_or_404(Task, id=task_id)
+    initial_data = {
+        'title': task.title, 
+        'description': task.description
+        }
+    
+    if request.method == 'POST':
+        form = TaskForm(request.POST, instance=task)
+        if form.is_valid():
+            form.save()
+            return redirect('crud:crud_list') #redirecciona a la lista de tareas
+    else:
+        form = TaskForm(instance=task, initial=initial_data)
+    
+    return render(request, 'edit_task.html', {'form': form, 'task': task})#template a renderizar
+
+def delete_task(request, task_id):
+    task = get_object_or_404(Task, id=task_id)
+    if request.method == 'POST':
+        task.delete()
+        return redirect('crud:crud_list')
+    return render(request, 'delete_task.html', {'task': task})
+
+
+
+
