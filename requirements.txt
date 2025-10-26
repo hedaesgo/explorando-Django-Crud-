@@ -1,0 +1,18 @@
+# --- Dependencias principales del proyecto Django ---
+Django>=5.0,<6.0
+asgiref>=3.7.2
+sqlparse>=0.5.0
+tzdata>=2025.1
+
+# --- Base de datos local (SQLite por defecto) ---
+# Si usas PostgreSQL local, descomenta la siguiente línea:
+# psycopg2-binary>=2.9.9
+
+# --- Carga de variables de entorno (opcional) ---
+python-dotenv>=1.0.1
+
+# --- Herramientas de desarrollo útiles ---
+django-extensions>=3.2.3
+
+# --- Para formularios y manejo de datos ---
+pillow>=10.0.0         # Solo si manejas imágenes en modelos
